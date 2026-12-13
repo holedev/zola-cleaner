@@ -2,3 +2,8 @@ packages:
   - "apps/*"
 onlyBuiltDependencies:
   - esbuild
+overrides:
+  # shadcn reaches cross-spawn 7.0.6 through execa; 7.1.1 fixes 3 Windows command/argument injection advisories.
+  'cross-spawn@<7.1.1': ^7.1.1
+  # svgo 4.1.0 (latest, used by astro) still depends on css-what 7; 8.1.0 fixes 3 selector parser advisories.
+  'css-what@<8.1.0': ^8.1.0
